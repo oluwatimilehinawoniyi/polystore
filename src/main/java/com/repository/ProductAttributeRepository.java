@@ -90,4 +90,26 @@ public class ProductAttributeRepository {
         }
         return productAttributes;
     }
+
+    public void delete(UUID id) {
+        String query = "Delete FROM product_attributes WHERE id = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement preparedStatement = con.prepareStatement(
+                     query)) {
+            preparedStatement.setObject(1, id);
+            int rowsDeleted = preparedStatement.executeUpdate();
+
+            if (rowsDeleted > 0) {
+                System.out.println(
+                        "Deleted " + rowsDeleted + " rows in Product " +
+                                "Attributes" +
+                                " table");
+            } else {
+                System.out.println("No product attribute with id " + id +
+                        " found");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }

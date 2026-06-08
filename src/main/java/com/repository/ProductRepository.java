@@ -10,7 +10,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class ProductRepository {
 
@@ -201,6 +203,45 @@ public class ProductRepository {
                 ));
             }
             System.out.println("Found " + products.size() + " products");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return products;
+    }
+
+    public List<Product> findByIds(Set<UUID> ids) {
+        if (ids.isEmpty()) return new ArrayList<>();
+
+        String placeholders = ids.stream()
+                .map(id -> "?")
+                .collect(Collectors.joining(", "));
+
+        String query =
+                "SELECT * FROM products WHERE id IN (" + placeholders + ")";
+        List<Product> products = new ArrayList<>();
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(query)) {
+
+            int index = 1;
+            for (UUID id : ids) {
+                ps.setObject(index++, id);
+            }
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                products.add(new Product(
+                        (UUID) rs.getObject("id"),
+                        rs.getString("name"),
+                        (UUID) rs.getObject("category_id"),
+                        rs.getBigDecimal("price"),
+                        rs.getString("sku"),
+                        rs.getInt("quantity"),
+                        (UUID) rs.getObject("merchant"),
+                        rs.getTimestamp("created_at").toLocalDateTime(),
+                        rs.getTimestamp("updated_at").toLocalDateTime()
+                ));
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

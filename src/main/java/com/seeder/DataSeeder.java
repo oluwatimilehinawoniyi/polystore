@@ -102,7 +102,7 @@ public class DataSeeder {
             for (Category category : savedCategories) {
                 List<String> names = productNames.get(category.name());
                 for (String name : names) {
-                    for (int i = 0; i < 4; i++) {
+                    for (int i = 0; i < 200; i++) {
                         int quantity = random.nextInt(150) + 20;
                         Product product = new Product(
                                 UUID.randomUUID(),
@@ -126,9 +126,10 @@ public class DataSeeder {
     }
 
     private String skuGenerator(String productName, String category) {
-        return category.substring(0, 3) + "-" + productName.replace(" ",
-                "").substring(0, Math.min(6, productName.replace(" ",
-                "").length())).toUpperCase() + "-" + (random.nextInt(
-                9000) + 1000);
+        return category.substring(0, 3) + "-"
+                + productName.replace(" ", "")
+                .substring(0, Math.min(6, productName.replace(" ", "").length()))
+                .toUpperCase()
+                + "-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }
