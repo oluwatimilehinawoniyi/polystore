@@ -15,11 +15,6 @@ public class BenchmarkRunner {
             new ProductAttributeRepository();
     private final GraphRepository graphRepository = new GraphRepository();
 
-    public static void main(String[] args) {
-        BenchmarkRunner benchmarkRunner = new BenchmarkRunner();
-        benchmarkRunner.run();
-    }
-
     public void run() {
         warmup();
         benchmarkRelational();
