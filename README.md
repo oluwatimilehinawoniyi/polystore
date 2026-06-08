@@ -155,13 +155,13 @@ instead of one per node. Depth 3 went from ~125 queries to exactly 3.
 
 *10,000 products seeded. Local Docker PostgreSQL. Post JVM warmup.*
 
-| Scenario                                          | Run 1 | Run 2 | Run 3 | Steady State |
-|---------------------------------------------------|-------|-------|-------|--------------|
-| Relational - category + price filter (20 results) | 6ms   | 5ms   | 4ms   | ~5ms         |
-| Document - single product attribute fetch         | 3ms   | 2ms   | 1ms   | ~2ms         |
-| Graph traversal - depth 1                         | 4ms   | -     | -     | 4ms          |
-| Graph traversal - depth 2                         | 2ms   | -     | -     | 2ms          |
-| Graph traversal - depth 3                         | 2ms   | -     | -     | 2ms          |
+| Scenario                                           | Run 1 | Run 2 | Run 3 | Steady State |
+|----------------------------------------------------|-------|-------|-------|--------------|
+| Relational - category + price filter (991 results) | 44ms  | 49ms  | 33ms  | ~42ms        |
+| Document - single product attribute fetch          | 5ms   | 3ms   | 2ms   | ~3ms         |
+| Graph traversal - depth 1                          | 9ms   | -     | -     | 9ms          |
+| Graph traversal - depth 2                          | 3ms   | -     | -     | 3ms          |
+| Graph traversal - depth 3                          | 4ms   | -     | -     | 4ms          |
 
 The graph numbers look counterintuitive - depth 3 faster than depth 1.
 That's because
